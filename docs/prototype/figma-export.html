@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SubWise — макет для Figma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14212b;
+      --muted: #5b6b76;
+      --paper: #f4f7f5;
+      --panel: #ffffff;
+      --line: #d7e0db;
+      --brand: #0f766e;
+      --brand-dark: #0b5b55;
+      --danger: #b91c1c;
+      --shadow: 0 18px 40px rgba(20, 33, 43, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Manrope, sans-serif;
+      color: var(--ink);
+      background: #dfe8e3;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .display { font-family: Sora, Manrope, sans-serif; }
+    .muted { color: var(--muted); }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; border: 1px solid transparent;
+      padding: 0.7rem 1.15rem; font-weight: 700;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-secondary { background: #fff; border-color: var(--line); }
+    .btn-danger { background: #fff1f1; border-color: #fecaca; color: var(--danger); }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 14px;
+      padding: 0.75rem 0.9rem; background: #fff;
+    }
+    .badge {
+      display: inline-flex; border-radius: 999px; padding: 0.25rem 0.65rem;
+      font-size: 0.75rem; font-weight: 700; background: #e6f4f1; color: var(--brand-dark);
+    }
+    .shell { max-width: 1200px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+    .nav span {
+      display: block; width: 100%; text-align: left;
+      border-radius: 16px; padding: 10px 12px; font-weight: 700; color: var(--muted);
+    }
+    .nav span.active { background: var(--brand); color: #fff; }
+    .kpis, .cards { display: grid; gap: 16px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .card { padding: 20px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 16px; color: #fff;
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .auth { min-height: 900px; display: grid; place-items: center; padding: 24px; }
+    .auth .panel { width: min(440px, 100%); padding: 32px; }
+    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .day { min-height: 88px; border: 1px solid var(--line); border-radius: 16px; padding: 8px; background: #fff; }
+    .chip { display: block; border-radius: 8px; color: #fff; font-size: 10px; font-weight: 700; padding: 4px 6px; margin-top: 4px; }
+    .bars { display: flex; align-items: flex-end; gap: 16px; height: 220px; padding: 12px 8px 0; }
+    .bar { flex: 1; background: var(--brand); border-radius: 10px 10px 0 0; }
+    .board {
+      width: 1440px;
+      min-height: 900px;
+      margin: 0 auto 48px;
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(194, 65, 12, 0.08), transparent 24%),
+        linear-gradient(180deg, #eef5f1 0%, var(--paper) 42%, #e9efec 100%);
+    }
+    .board-label {
+      width: 1440px;
+      margin: 32px auto 8px;
+      font-weight: 700;
+      color: #0b5b55;
+    }
+  </style>
+</head>
+<body>
+  <div class="board-label">01 Вход</div>
+  <section class="board auth">
+    <div class="panel">
+      <div class="display" style="color:var(--brand);letter-spacing:.2em;font-size:13px;font-weight:700">SUBWISE</div>
+      <h1 class="display">Вход в SubWise</h1>
+      <p class="muted">Управляйте подписками и ближайшими платежами</p>
+      <div class="field"><label>Логин</label><input value="demo" /></div>
+      <div class="field" style="margin-top:12px"><label>Пароль</label><input type="password" value="demo1234" /></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px">Войти</button>
+      <p class="muted" style="font-size:12px">Демо: demo / demo1234</p>
+      <p class="muted">Нет аккаунта? <a style="color:var(--brand);font-weight:700">Зарегистрироваться</a></p>
+    </div>
+  </section>
+
+  <div class="board-label">02 Регистрация</div>
+  <section class="board auth">
+    <div class="panel">
+      <div class="display" style="color:var(--brand);letter-spacing:.2em;font-size:13px;font-weight:700">SUBWISE</div>
+      <h1 class="display">Регистрация</h1>
+      <p class="muted">Создайте аккаунт за минуту</p>
+      <div class="field"><label>Имя</label><input placeholder="Demo User" /></div>
+      <div class="field" style="margin-top:12px"><label>Логин</label><input /></div>
+      <div class="field" style="margin-top:12px"><label>Пароль</label><input type="password" /></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px">Создать аккаунт</button>
+      <p class="muted">Уже есть аккаунт? <a style="color:var(--brand);font-weight:700">Войти</a></p>
+    </div>
+  </section>
+
+  <div class="board-label">03 Обзор</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span class="active">Обзор</span>
+          <span>Подписки</span>
+          <span>Календарь</span>
+          <span>Статистика</span>
+          <span>Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <div class="panel" style="padding:28px">
+          <div class="row">
+            <div>
+              <div style="color:var(--brand);font-weight:700;letter-spacing:.18em;font-size:13px">SUBWISE</div>
+              <h1 class="display">Привет, Demo User</h1>
+              <p class="muted">Следите за ближайшими списаниями, месячным бюджетом и историей платежей в одном месте.</p>
+            </div>
+            <button class="btn btn-primary">Добавить подписку</button>
+          </div>
+        </div>
+        <div class="kpis" style="margin-top:16px">
+          <div class="panel" style="padding:20px"><div class="muted">Активных</div><div class="display" style="font-size:28px">5</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">В месяц</div><div class="display" style="font-size:28px">2 566 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">В год</div><div class="display" style="font-size:28px">30 792 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">Ближайшие 7 дней</div><div class="display" style="font-size:28px">2</div></div>
+        </div>
+        <div class="row" style="margin:20px 0 12px"><h2 class="display">Ближайшие платежи</h2><span style="color:var(--brand);font-weight:700">Календарь</span></div>
+        <div class="cards">
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#E50914">N</div><div><div class="display">Netflix Premium</div><div class="muted">Netflix</div></div></div><span class="badge">Стриминг</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">999 ₽</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 2 дн.</b></div></div></article>
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#1DB954">S</div><div><div class="display">Spotify Family</div><div class="muted">Spotify</div></div></div><span class="badge">Музыка</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">299 ₽</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 5 дн.</b></div></div></article>
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#10A37F">C</div><div><div class="display">ChatGPT Plus</div><div class="muted">OpenAI</div></div></div><span class="badge">Софт</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">20 $</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 11 дн.</b></div></div></article>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">04 Подписки</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span class="active">Подписки</span>
+          <span>Календарь</span>
+          <span>Статистика</span>
+          <span>Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <div class="row">
+          <div><h1 class="display">Подписки</h1><p class="muted">Поиск, фильтры и управление сервисами</p></div>
+          <button class="btn btn-primary">Новая подписка</button>
+        </div>
+        <div class="panel filters" style="margin:16px 0">
+          <div class="field"><label>Поиск</label><input placeholder="Netflix, Spotify…" /></div>
+          <div class="field"><label>Категория</label><select><option>Все</option></select></div>
+          <div class="field"><label>Статус</label><select><option>Активные</option></select></div>
+        </div>
+        <div class="cards">
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#E50914">N</div><div><div class="display">Netflix Premium</div><div class="muted">Netflix</div></div></div><span class="badge">Стриминг</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">999 ₽</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 2 дн.</b></div></div></article>
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#1DB954">S</div><div><div class="display">Spotify Family</div><div class="muted">Spotify</div></div></div><span class="badge">Музыка</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">299 ₽</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 5 дн.</b></div></div></article>
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#10A37F">C</div><div><div class="display">ChatGPT Plus</div><div class="muted">OpenAI</div></div></div><span class="badge">Софт</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">20 $</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 11 дн.</b></div></div></article>
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#0071E3">I</div><div><div class="display">iCloud+</div><div class="muted">Apple</div></div></div><span class="badge">Облако</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">149 ₽</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 18 дн.</b></div></div></article>
+          <article class="panel card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:#107C10">X</div><div><div class="display">Xbox Game Pass</div><div class="muted">Microsoft</div></div></div><span class="badge">Игры</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">1 099 ₽</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>через 24 дн.</b></div></div></article>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">05 Карточка</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span class="active">Подписки</span>
+          <span>Календарь</span>
+          <span>Статистика</span>
+          <span>Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <span style="color:var(--brand);font-weight:700">← К списку</span>
+        <div class="panel" style="padding:24px;margin-top:12px">
+          <div class="row">
+            <div class="row" style="justify-content:flex-start">
+              <div class="avatar" style="background:#E50914;width:56px;height:56px">N</div>
+              <div>
+                <h1 class="display" style="margin:0">Netflix Premium</h1>
+                <p class="muted">Netflix</p>
+                <span class="badge">Стриминг</span> <span class="badge">active</span>
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-primary">Отметить оплату</button>
+              <button class="btn btn-secondary">Изменить</button>
+            </div>
+          </div>
+          <div class="kpis" style="margin-top:20px">
+            <div><div class="muted">Цена</div><div class="display">999 ₽</div></div>
+            <div><div class="muted">Период</div><div class="display">Раз в месяц</div></div>
+            <div><div class="muted">Следующий платёж</div><div class="display">24 дек.</div></div>
+            <div><div class="muted">Осталось</div><div class="display">2 дня</div></div>
+          </div>
+        </div>
+        <div class="panel" style="padding:20px;margin-top:16px">
+          <h2 class="display">История платежей</h2>
+          <p class="muted">Платежей пока нет. Отметьте первую оплату, чтобы начать историю.</p>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">06 Форма</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span class="active">Подписки</span>
+          <span>Календарь</span>
+          <span>Статистика</span>
+          <span>Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <span style="color:var(--brand);font-weight:700">← К списку</span>
+        <h1 class="display">Новая подписка</h1>
+        <form class="panel" style="padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="field"><label>Название</label><input value="Netflix Premium" /></div>
+          <div class="field"><label>Провайдер</label><input value="Netflix" /></div>
+          <div class="field"><label>Категория</label><select><option>Стриминг</option></select></div>
+          <div class="field"><label>Статус</label><select><option>Активна</option></select></div>
+          <div class="field"><label>Цена</label><input value="999" /></div>
+          <div class="field"><label>Валюта</label><select><option>RUB</option></select></div>
+          <div class="field"><label>Период</label><select><option>Ежемесячно</option></select></div>
+          <div class="field"><label>Следующий платёж</label><input type="date" value="2026-12-24" /></div>
+          <div class="field" style="grid-column:1/-1"><label>Заметки</label><textarea rows="3"></textarea></div>
+          <div style="grid-column:1/-1;display:flex;gap:12px">
+            <button class="btn btn-primary" type="button">Сохранить</button>
+            <button class="btn btn-secondary" type="button">Отмена</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">07 Календарь</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span>Подписки</span>
+          <span class="active">Календарь</span>
+          <span>Статистика</span>
+          <span>Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <div class="row"><div><h1 class="display">Календарь платежей</h1><p class="muted">Предстоящие списания и уже отмеченные оплаты</p></div><div class="panel" style="padding:10px 16px;font-weight:700">декабрь 2026</div></div>
+        <div class="panel" style="padding:16px;margin-top:16px">
+          <div class="cal">
+            <div class="muted" style="text-align:center;font-weight:700">Пн</div>
+            <div class="muted" style="text-align:center;font-weight:700">Вт</div>
+            <div class="muted" style="text-align:center;font-weight:700">Ср</div>
+            <div class="muted" style="text-align:center;font-weight:700">Чт</div>
+            <div class="muted" style="text-align:center;font-weight:700">Пт</div>
+            <div class="muted" style="text-align:center;font-weight:700">Сб</div>
+            <div class="muted" style="text-align:center;font-weight:700">Вс</div>
+            <div></div><div></div>
+            <div class="day"><b>1</b></div><div class="day"><b>2</b></div><div class="day"><b>3</b></div><div class="day"><b>4</b></div><div class="day"><b>5</b></div>
+            <div class="day"><b>6</b></div><div class="day"><b>7</b></div><div class="day"><b>8</b></div><div class="day"><b>9</b></div><div class="day"><b>10</b></div><div class="day"><b>11</b></div><div class="day"><b>12</b></div>
+            <div class="day"><b>13</b></div><div class="day"><b>14</b></div><div class="day"><b>15</b></div><div class="day"><b>16</b></div><div class="day"><b>17</b></div><div class="day"><b>18</b></div><div class="day"><b>19</b></div>
+            <div class="day"><b>20</b></div><div class="day"><b>21</b></div><div class="day"><b>22</b></div><div class="day"><b>23</b></div>
+            <div class="day"><b>24</b><span class="chip" style="background:#E50914">Netflix</span></div>
+            <div class="day"><b>25</b></div><div class="day"><b>26</b></div>
+            <div class="day"><b>27</b><span class="chip" style="background:#1DB954">Spotify</span></div>
+            <div class="day"><b>28</b></div><div class="day"><b>29</b></div><div class="day"><b>30</b></div><div class="day"><b>31</b></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">08 Статистика</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span>Подписки</span>
+          <span>Календарь</span>
+          <span class="active">Статистика</span>
+          <span>Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <h1 class="display">Статистика</h1>
+        <p class="muted">Структура расходов по категориям и KPI</p>
+        <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin:16px 0">
+          <div class="panel" style="padding:20px"><div class="muted">Средний чек / мес</div><div class="display">513 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">Месячный бюджет</div><div class="display">2 566 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">Годовой бюджет</div><div class="display">30 792 ₽</div></div>
+        </div>
+        <div class="panel" style="padding:20px">
+          <h2 class="display">Расходы по категориям</h2>
+          <div class="bars">
+            <div class="bar" style="height:90%"></div>
+            <div class="bar" style="height:82%"></div>
+            <div class="bar" style="height:40%"></div>
+            <div class="bar" style="height:28%"></div>
+            <div class="bar" style="height:18%"></div>
+          </div>
+          <p class="muted">Игры · Стриминг · Обучение · Музыка · Облако</p>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">09 Профиль</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span>Подписки</span>
+          <span>Календарь</span>
+          <span>Статистика</span>
+          <span class="active">Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <h1 class="display">Профиль</h1>
+        <form class="panel" style="padding:20px;max-width:520px;display:grid;gap:12px">
+          <div class="field"><label>Имя</label><input value="Demo User" /></div>
+          <div class="field"><label>Валюта</label><select><option>RUB</option></select></div>
+          <div class="field"><label>Напоминать за N дней</label><input value="3" /></div>
+          <button class="btn btn-primary" type="button">Сохранить</button>
+        </form>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">10 Настройки</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span>Подписки</span>
+          <span>Календарь</span>
+          <span>Статистика</span>
+          <span>Профиль</span>
+          <span class="active">Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <h1 class="display">Настройки</h1>
+        <div class="panel" style="padding:20px;max-width:640px">
+          <h2 class="display">О проекте</h2>
+          <p class="muted">SubWise помогает учитывать личные подписки, ближайшие списания и структуру месячных расходов.</p>
+        </div>
+        <div class="panel" style="padding:20px;max-width:640px;margin-top:16px">
+          <h2 class="display" style="color:var(--danger)">Опасная зона</h2>
+          <p class="muted">Удаление аккаунта сотрёт профиль, подписки и историю платежей.</p>
+          <button class="btn btn-danger" type="button">Удалить аккаунт</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <div class="board-label">11 404</div>
+  <section class="board">
+    <div class="shell">
+      <aside class="panel" style="padding:20px;height:fit-content">
+        <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+        <p class="muted" style="margin-top:4px">Контроль подписок</p>
+        <nav class="nav" style="margin-top:24px">
+          <span>Обзор</span>
+          <span>Подписки</span>
+          <span>Календарь</span>
+          <span>Статистика</span>
+          <span>Профиль</span>
+          <span>Настройки</span>
+        </nav>
+        <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+          <button class="btn btn-secondary" style="width:100%">Выйти</button>
+        </div>
+      </aside>
+      <main>
+        <div class="panel" style="padding:40px;text-align:center;max-width:520px;margin:40px auto">
+          <div class="display" style="font-size:64px;color:var(--brand)">404</div>
+          <h1 class="display">Страница не найдена</h1>
+          <p class="muted">Такой маршрут не существует.</p>
+          <button class="btn btn-primary">На главную</button>
+        </div>
+      </main>
+    </div>
+  </section>
+</body>
+</html>

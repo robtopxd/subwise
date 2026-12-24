@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SubWise — интерактивный макет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14212b;
+      --muted: #5b6b76;
+      --paper: #f4f7f5;
+      --panel: #ffffff;
+      --line: #d7e0db;
+      --brand: #0f766e;
+      --brand-dark: #0b5b55;
+      --danger: #b91c1c;
+      --shadow: 0 18px 40px rgba(20, 33, 43, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Manrope, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(194, 65, 12, 0.08), transparent 24%),
+        linear-gradient(180deg, #eef5f1 0%, var(--paper) 42%, #e9efec 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .display { font-family: Sora, Manrope, sans-serif; }
+    .muted { color: var(--muted); }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; border: 1px solid transparent;
+      padding: 0.7rem 1.15rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-secondary { background: #fff; border-color: var(--line); }
+    .btn-danger { background: #fff1f1; border-color: #fecaca; color: var(--danger); }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 14px;
+      padding: 0.75rem 0.9rem; background: #fff;
+    }
+    .badge {
+      display: inline-flex; border-radius: 999px; padding: 0.25rem 0.65rem;
+      font-size: 0.75rem; font-weight: 700; background: #e6f4f1; color: var(--brand-dark);
+    }
+    .shell { max-width: 1200px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+    .nav a, .nav button.linkish {
+      display: block; width: 100%; text-align: left; border: 0; background: transparent;
+      border-radius: 16px; padding: 10px 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .nav a.active { background: var(--brand); color: #fff; }
+    .kpis, .cards { display: grid; gap: 16px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .card { padding: 20px; cursor: pointer; }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 16px; color: #fff;
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .auth { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .auth .panel { width: min(440px, 100%); padding: 32px; }
+    .hidden { display: none !important; }
+    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .day { min-height: 88px; border: 1px solid var(--line); border-radius: 16px; padding: 8px; background: #fff; }
+    .chip { display: block; border-radius: 8px; color: #fff; font-size: 10px; font-weight: 700; padding: 4px 6px; margin-top: 4px; }
+    .bars { display: flex; align-items: flex-end; gap: 16px; height: 220px; padding: 12px 8px 0; }
+    .bar { flex: 1; background: var(--brand); border-radius: 10px 10px 0 0; }
+    .map { max-width: 1200px; margin: 0 auto 24px; padding: 0 24px; }
+    .map-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .map-grid button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
+    .topnote { max-width: 1200px; margin: 16px auto 0; padding: 0 24px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .kpis, .cards, .filters { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <p class="topnote">Интерактивный макет SubWise. Кнопки и карточки кликабельны — это прототип экранов для курсовой, не рабочее приложение.</p>
+  <div class="map">
+    <div class="map-grid" id="screenMap"></div>
+  </div>
+
+  <section id="login" class="auth screen">
+    <div class="panel">
+      <div class="display" style="color:var(--brand);letter-spacing:.2em;font-size:13px;font-weight:700">SUBWISE</div>
+      <h1 class="display">Вход в SubWise</h1>
+      <p class="muted">Управляйте подписками и ближайшими платежами</p>
+      <div class="field"><label>Логин</label><input value="demo" /></div>
+      <div class="field" style="margin-top:12px"><label>Пароль</label><input type="password" value="demo1234" /></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px" data-go="dashboard">Войти</button>
+      <p class="muted" style="font-size:12px">Демо: demo / demo1234</p>
+      <p class="muted">Нет аккаунта? <a href="#register" data-go="register" style="color:var(--brand);font-weight:700">Зарегистрироваться</a></p>
+    </div>
+  </section>
+
+  <section id="register" class="auth screen hidden">
+    <div class="panel">
+      <div class="display" style="color:var(--brand);letter-spacing:.2em;font-size:13px;font-weight:700">SUBWISE</div>
+      <h1 class="display">Регистрация</h1>
+      <p class="muted">Создайте аккаунт за минуту</p>
+      <div class="field"><label>Имя</label><input placeholder="Demo User" /></div>
+      <div class="field" style="margin-top:12px"><label>Логин</label><input /></div>
+      <div class="field" style="margin-top:12px"><label>Пароль</label><input type="password" /></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px" data-go="dashboard">Создать аккаунт</button>
+      <p class="muted">Уже есть аккаунт? <a href="#login" data-go="login" style="color:var(--brand);font-weight:700">Войти</a></p>
+    </div>
+  </section>
+
+  <div id="app" class="shell screen hidden">
+    <aside class="panel" style="padding:20px;height:fit-content">
+      <div class="display" style="font-size:24px;color:var(--brand)">SubWise</div>
+      <p class="muted" style="margin-top:4px">Контроль подписок</p>
+      <nav class="nav" style="margin-top:24px">
+        <a href="#dashboard" data-go="dashboard">Обзор</a>
+        <a href="#subscriptions" data-go="subscriptions">Подписки</a>
+        <a href="#calendar" data-go="calendar">Календарь</a>
+        <a href="#stats" data-go="stats">Статистика</a>
+        <a href="#profile" data-go="profile">Профиль</a>
+        <a href="#settings" data-go="settings">Настройки</a>
+      </nav>
+      <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
+        <div style="font-weight:700;margin-bottom:12px">Demo User</div>
+        <button class="btn btn-secondary" style="width:100%" data-go="login">Выйти</button>
+      </div>
+    </aside>
+    <main>
+      <section id="dashboard" class="page hidden">
+        <div class="panel" style="padding:28px">
+          <div class="row">
+            <div>
+              <div style="color:var(--brand);font-weight:700;letter-spacing:.18em;font-size:13px">SUBWISE</div>
+              <h1 class="display">Привет, Demo User</h1>
+              <p class="muted">Следите за ближайшими списаниями, месячным бюджетом и историей платежей в одном месте.</p>
+            </div>
+            <button class="btn btn-primary" data-go="form">Добавить подписку</button>
+          </div>
+        </div>
+        <div class="kpis" style="margin-top:16px">
+          <div class="panel" style="padding:20px"><div class="muted">Активных</div><div class="display" style="font-size:28px">5</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">В месяц</div><div class="display" style="font-size:28px">2 566 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">В год</div><div class="display" style="font-size:28px">30 792 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">Ближайшие 7 дней</div><div class="display" style="font-size:28px">2</div></div>
+        </div>
+        <div class="row" style="margin:20px 0 12px"><h2 class="display">Ближайшие платежи</h2><a data-go="calendar" style="color:var(--brand);font-weight:700;cursor:pointer">Календарь</a></div>
+        <div class="cards" id="upcomingCards"></div>
+      </section>
+
+      <section id="subscriptions" class="page hidden">
+        <div class="row">
+          <div><h1 class="display">Подписки</h1><p class="muted">Поиск, фильтры и управление сервисами</p></div>
+          <button class="btn btn-primary" data-go="form">Новая подписка</button>
+        </div>
+        <div class="panel filters" style="margin:16px 0">
+          <div class="field"><label>Поиск</label><input placeholder="Netflix, Spotify…" /></div>
+          <div class="field"><label>Категория</label><select><option>Все</option><option>Стриминг</option></select></div>
+          <div class="field"><label>Статус</label><select><option>Активные</option><option>Все</option></select></div>
+        </div>
+        <div class="cards" id="allCards"></div>
+      </section>
+
+      <section id="detail" class="page hidden">
+        <a data-go="subscriptions" style="color:var(--brand);font-weight:700;cursor:pointer">← К списку</a>
+        <div class="panel" style="padding:24px;margin-top:12px">
+          <div class="row">
+            <div class="row" style="justify-content:flex-start">
+              <div class="avatar" style="background:#E50914;width:56px;height:56px">N</div>
+              <div>
+                <h1 class="display" style="margin:0">Netflix Premium</h1>
+                <p class="muted">Netflix</p>
+                <span class="badge">Стриминг</span> <span class="badge">active</span>
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-primary">Отметить оплату</button>
+              <button class="btn btn-secondary" data-go="form">Изменить</button>
+            </div>
+          </div>
+          <div class="kpis" style="margin-top:20px">
+            <div><div class="muted">Цена</div><div class="display">999 ₽</div></div>
+            <div><div class="muted">Период</div><div class="display">Раз в месяц</div></div>
+            <div><div class="muted">Следующий платёж</div><div class="display">24 дек.</div></div>
+            <div><div class="muted">Осталось</div><div class="display">2 дня</div></div>
+          </div>
+        </div>
+        <div class="panel" style="padding:20px;margin-top:16px">
+          <h2 class="display">История платежей</h2>
+          <p class="muted">Платежей пока нет. Отметьте первую оплату, чтобы начать историю.</p>
+        </div>
+      </section>
+
+      <section id="form" class="page hidden">
+        <a data-go="subscriptions" style="color:var(--brand);font-weight:700;cursor:pointer">← К списку</a>
+        <h1 class="display">Новая подписка</h1>
+        <form class="panel" style="padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="field"><label>Название</label><input value="Netflix Premium" /></div>
+          <div class="field"><label>Провайдер</label><input value="Netflix" /></div>
+          <div class="field"><label>Категория</label><select><option>Стриминг</option></select></div>
+          <div class="field"><label>Статус</label><select><option>Активна</option></select></div>
+          <div class="field"><label>Цена</label><input value="999" /></div>
+          <div class="field"><label>Валюта</label><select><option>RUB</option></select></div>
+          <div class="field"><label>Период</label><select><option>Ежемесячно</option></select></div>
+          <div class="field"><label>Следующий платёж</label><input type="date" value="2026-12-24" /></div>
+          <div class="field" style="grid-column:1/-1"><label>Заметки</label><textarea rows="3"></textarea></div>
+          <div style="grid-column:1/-1;display:flex;gap:12px">
+            <button class="btn btn-primary" type="button" data-go="detail">Сохранить</button>
+            <button class="btn btn-secondary" type="button" data-go="subscriptions">Отмена</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="calendar" class="page hidden">
+        <div class="row"><div><h1 class="display">Календарь платежей</h1><p class="muted">Предстоящие списания и уже отмеченные оплаты</p></div><div class="panel" style="padding:10px 16px;font-weight:700">декабрь 2026</div></div>
+        <div class="panel" style="padding:16px;margin-top:16px">
+          <div class="cal" id="calendarGrid"></div>
+        </div>
+      </section>
+
+      <section id="stats" class="page hidden">
+        <h1 class="display">Статистика</h1>
+        <p class="muted">Структура расходов по категориям и KPI</p>
+        <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin:16px 0">
+          <div class="panel" style="padding:20px"><div class="muted">Средний чек / мес</div><div class="display">513 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">Месячный бюджет</div><div class="display">2 566 ₽</div></div>
+          <div class="panel" style="padding:20px"><div class="muted">Годовой бюджет</div><div class="display">30 792 ₽</div></div>
+        </div>
+        <div class="panel" style="padding:20px">
+          <h2 class="display">Расходы по категориям</h2>
+          <div class="bars">
+            <div class="bar" style="height:90%" title="Игры"></div>
+            <div class="bar" style="height:82%" title="Стриминг"></div>
+            <div class="bar" style="height:40%" title="Обучение"></div>
+            <div class="bar" style="height:28%" title="Музыка"></div>
+            <div class="bar" style="height:18%" title="Облако"></div>
+          </div>
+          <p class="muted">Игры · Стриминг · Обучение · Музыка · Облако</p>
+        </div>
+      </section>
+
+      <section id="profile" class="page hidden">
+        <h1 class="display">Профиль</h1>
+        <form class="panel" style="padding:20px;max-width:520px;display:grid;gap:12px">
+          <div class="field"><label>Имя</label><input value="Demo User" /></div>
+          <div class="field"><label>Валюта</label><select><option>RUB</option></select></div>
+          <div class="field"><label>Напоминать за N дней</label><input value="3" /></div>
+          <button class="btn btn-primary" type="button">Сохранить</button>
+        </form>
+      </section>
+
+      <section id="settings" class="page hidden">
+        <h1 class="display">Настройки</h1>
+        <div class="panel" style="padding:20px;max-width:640px">
+          <h2 class="display">О проекте</h2>
+          <p class="muted">SubWise помогает учитывать личные подписки, ближайшие списания и структуру месячных расходов.</p>
+        </div>
+        <div class="panel" style="padding:20px;max-width:640px;margin-top:16px">
+          <h2 class="display" style="color:var(--danger)">Опасная зона</h2>
+          <p class="muted">Удаление аккаунта сотрёт профиль, подписки и историю платежей.</p>
+          <button class="btn btn-danger" type="button">Удалить аккаунт</button>
+        </div>
+      </section>
+
+      <section id="notfound" class="page hidden">
+        <div class="panel" style="padding:40px;text-align:center;max-width:520px;margin:40px auto">
+          <div class="display" style="font-size:64px;color:var(--brand)">404</div>
+          <h1 class="display">Страница не найдена</h1>
+          <p class="muted">Такой маршрут не существует.</p>
+          <button class="btn btn-primary" data-go="dashboard">На главную</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const screens = [
+      ['login','Вход'],['register','Регистрация'],['dashboard','Обзор'],['subscriptions','Подписки'],
+      ['detail','Карточка'],['form','Форма'],['calendar','Календарь'],['stats','Статистика'],
+      ['profile','Профиль'],['settings','Настройки'],['notfound','404']
+    ];
+    const items = [
+      ['Netflix Premium','Netflix','Стриминг','999 ₽','через 2 дн.','#E50914'],
+      ['Spotify Family','Spotify','Музыка','299 ₽','через 5 дн.','#1DB954'],
+      ['ChatGPT Plus','OpenAI','Софт','20 $','через 11 дн.','#10A37F'],
+      ['iCloud+','Apple','Облако','149 ₽','через 18 дн.','#0071E3'],
+      ['Xbox Game Pass','Microsoft','Игры','1 099 ₽','через 24 дн.','#107C10']
+    ];
+    function card([title, provider, cat, price, days, color]) {
+      return `<article class="panel card" data-go="detail"><div class="row"><div class="row" style="justify-content:flex-start"><div class="avatar" style="background:${color}">${title[0]}</div><div><div class="display">${title}</div><div class="muted">${provider}</div></div></div><span class="badge">${cat}</span></div><div class="row" style="margin-top:16px"><div><div class="display" style="font-size:24px">${price}</div><div class="muted">Раз в месяц</div></div><div style="text-align:right"><b>${days}</b></div></div></article>`;
+    }
+    document.getElementById('upcomingCards').innerHTML = items.slice(0,3).map(card).join('');
+    document.getElementById('allCards').innerHTML = items.map(card).join('');
+    const cal = document.getElementById('calendarGrid');
+    ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(d => cal.insertAdjacentHTML('beforeend', `<div class="muted" style="text-align:center;font-weight:700">${d}</div>`));
+    for (let i = 0; i < 2; i++) cal.insertAdjacentHTML('beforeend', '<div></div>');
+    for (let d = 1; d <= 31; d++) {
+      const extra = d === 24 ? '<span class="chip" style="background:#E50914">Netflix</span>' : d === 27 ? '<span class="chip" style="background:#1DB954">Spotify</span>' : '';
+      cal.insertAdjacentHTML('beforeend', `<div class="day"><b>${d}</b>${extra}</div>`);
+    }
+    const map = document.getElementById('screenMap');
+    screens.forEach(([id, label]) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.onclick = () => go(id);
+      map.appendChild(b);
+    });
+    function go(id) {
+      const auth = id === 'login' || id === 'register';
+      document.getElementById('login').classList.toggle('hidden', id !== 'login');
+      document.getElementById('register').classList.toggle('hidden', id !== 'register');
+      document.getElementById('app').classList.toggle('hidden', auth);
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      if (!auth) document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.go === id || (id === 'detail' || id === 'form') && a.dataset.go === 'subscriptions'));
+      location.hash = id;
+    }
+    document.body.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-go]');
+      if (t) { e.preventDefault(); go(t.dataset.go); }
+    });
+    go(location.hash.replace('#','') || 'login');
+  </script>
+</body>
+</html>
